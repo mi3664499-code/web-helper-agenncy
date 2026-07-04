@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Helper Agency | Digital Solutions Studio</title>
+    <!-- Font Awesome & Premium Architecture Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #050508;
+            --bg-surface: #0E0E14;
+            --bg-card: #14141F;
+            --accent-primary: #8B5CF6;      /* Electric Violet */
+            --accent-secondary: #06B6D4;    /* Tech Cyan */
+            --gradient-royal: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
+            --text-pure: #F9FAFB;
+            --text-muted: #9CA3AF;
+            --border-glow: rgba(139, 92, 246, 0.15);
+            --red-alert: #EF4444;
+            --green-success: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-pure);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text, .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        /* --- Global Structural Components --- */
+        .section-headline {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-headline h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(120deg, #FFF 50%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-headline p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- Header Navigation --- */
+        header {
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            position: relative;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--gradient-royal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li { margin-left: 1.5rem; }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover { color: var(--text-pure); }
+
+        .btn-nav {
+            background: var(--gradient-royal);
+            color: #FFF !important;
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            display: inline-block;
+        }
+
+        .mobile-bar-toggle {
+            display: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-pure);
+        }
+
+        /* --- Hero Grid Engine --- */
+        .hero-framework {
+            padding: 8rem 0 4rem 0;
+            background: radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 75%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .badge-welcome {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #C084FC;
+            margin-bottom: 1.5rem;
+            width: max-content;
+            max-width: 100%;
+        }
+
+        .hero-layout h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-layout h1 span {
+            background: var(--gradient-royal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-layout p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .meta-executive {
+            border-left: 2px solid var(--accent-primary);
+            padding-left: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .meta-executive h4 { font-size: 1.1rem; color: var(--text-pure); }
+        .meta-executive p { font-size: 0.9rem !important; color: var(--text-muted); margin-bottom: 0; }
+
+        .terminal-dashboard {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 1.5rem;
+        }
+
+        .terminal-dot { width: 11px; height: 11px; border-radius: 50%; background: #EF4444; }
+        .terminal-dot:nth-child(2) { background: #F59E0B; }
+        .terminal-dot:nth-child(3) { background: #10B981; }
+
+        .terminal-title {
+            color: var(--accent-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .terminal-list {
+            list-style: none;
+        }
+
+        .terminal-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .terminal-list li i {
+            color: var(--accent-secondary);
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        /* --- Section Architecture Styles --- */
+        .page-segment {
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Founder Structure */
+        .founder-block {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .avatar-frame {
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-frame .icon-display {
+            font-size: 4.5rem;
+            background: var(--gradient-royal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .avatar-frame h3 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+        .avatar-frame .title-tag { color: var(--accent-secondary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .founder-details h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.6rem;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .role-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.02);
+            font-size: 0.95rem;
+        }
+
+        .role-item i { color: var(--accent-primary); flex-shrink: 0; }
+
+        /* Metrics Data Engine */
+        .analytics-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .visual-metrics-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .metric-stripe {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .metric-stripe:hover { transform: translateX(5px); }
+
+        .stat-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FFF;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+            flex-shrink: 0;
+        }
+
+        .metric-stripe:nth-child(2) .stat-circle {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+        }
+
+        .stripe-info h5 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--text-pure); }
+        .stripe-info p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+        .highlights-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .highlights-list li {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.04);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .highlights-list li i { color: var(--accent-secondary); }
+
+        /* Matrix Services Grid */
+        .matrix-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .matrix-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .matrix-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.1);
+        }
+
+        .matrix-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .matrix-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(139, 92, 246, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #A78BFA;
+        }
+
+        .matrix-card-check { color: var(--green-success); font-size: 1.05rem; }
+        .matrix-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+        .matrix-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+        /* Dynamic Engine Switcher (With vs Without Website) */
+        .comparison-system {
+            background: var(--bg-surface);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1.5rem;
+        }
+
+        .switcher-control-deck {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .switch-trigger-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .switch-trigger-btn.active-negative {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: var(--red-alert);
+            color: #FCA5A5;
+        }
+
+        .switch-trigger-btn.active-positive {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: var(--green-success);
+            color: #6EE7B7;
+        }
+
+        .comparison-window-panel {
+            display: none;
+        }
+
+        .comparison-window-panel.active-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-data-tree {
+            list-style: none;
+        }
+
+        .panel-data-tree li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .panel-data-tree li i { margin-top: 3px; font-size: 1rem; flex-shrink: 0; }
+        .negative-tree i { color: var(--red-alert); }
+        .positive-tree i { color: var(--green-success); }
+
+        .showcase-offer-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px dashed rgba(6, 182, 212, 0.3);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .showcase-offer-box h4 {
+            color: var(--accent-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .showcase-offer-box p {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .promo-pill {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid var(--accent-secondary);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            color: #FFF;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Value Vectors Grid */
+        .vectors-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .vector-node-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 1.2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .vector-node-card i {
+            color: var(--accent-secondary);
+            font-size: 1.1rem;
+            background: rgba(6, 182, 212, 0.08);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .vector-node-card span { font-weight: 600; font-size: 0.95rem; }
+
+        /* Pipeline Workflow System */
+        .pipeline-track {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .pipeline-node {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 1.8rem;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .node-sequence-index {
+            position: absolute;
+            top: -5px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.03);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .pipeline-node h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .pipeline-node p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* --- Project Submission Hub --- */
+        .submission-panel {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 1.8rem;
+        }
+
+        .submission-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .submission-form-grid label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .submission-form-grid input, .submission-form-grid textarea {
+            width: 100%;
+            padding: 0.8rem 1.1rem;
+            background: var(--bg-deep);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            color: #FFF;
+            outline: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .submission-form-grid input:focus, .submission-form-grid textarea:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .btn-dispatch {
+            width: 100%;
+            background: var(--gradient-royal);
+            color: #FFF;
+            border: none;
+            padding: 1rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1.2rem;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Footer Engine */
+        footer {
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* --- Fluid Media Queries Responsive Optimization --- */
+        @media (min-width: 576px) {
+            .switcher-control-deck {
+                flex-direction: row;
+            }
+            .submission-form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .span-all-columns { grid-column: span 2; }
+        }
+
+        @media (min-width: 768px) {
+            .section-headline h2 { font-size: 2.3rem; }
+            .hero-layout h1 { font-size: 3.2rem; }
+            .comparison-system { padding: 2.5rem; }
+            .comparison-window-panel.active-panel { grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; }
+            .submission-panel { padding: 3rem; }
+        }
+
+        @media (min-width: 992px) {
+            .section-headline h2 { font-size: 2.5rem; }
+            .section-headline { margin-bottom: 4.5rem; }
+            .hero-layout { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; text-align: left; }
+            .hero-layout h1 { font-size: 3.8rem; }
+            .founder-block { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; padding: 3.5rem; }
+            .analytics-container { grid-template-columns: 1fr 1fr; gap: 4rem; }
+            .page-segment { padding: 6.5rem 0; }
+        }
+
+        @media (max-width: 991px) {
+            .hero-layout { grid-template-columns: 1fr; text-align: center; }
+            .badge-welcome { margin-left: auto; margin-right: auto; }
+            .meta-executive { border-left: none; padding-left: 0; text-align: center; }
+            .founder-block { grid-template-columns: 1fr; gap: 2.5rem; }
+            .analytics-container { grid-template-columns: 1fr; gap: 3rem; }
+            
+            .mobile-bar-toggle { display: block; }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(5, 5, 8, 0.98);
+                padding: 1.5rem 5%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+            nav ul.active { display: flex; }
+            nav ul li { margin: 1rem 0; width: 100%; text-align: center; }
+            nav ul li:first-child { margin-left: 0; }
+            .btn-nav { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Architecture Area -->
+    <header>
+        <div class="container navbar">
+            <div class="logo-box">
+                <div class="logo-icon"><i class="fa-solid fa-cubes" style="color:#FFF;"></i></div>
+                <div class="logo-text">WebHelper<span>Agency</span></div>
+            </div>
+            <div class="mobile-bar-toggle" onclick="toggleNavigationMenu()">
+                <i class="fa-solid fa-bars" id="menuBarIcon"></i>
+            </div>
+            <nav>
+                <ul id="navigationDeck">
+                    <li><a href="#about" onclick="toggleNavigationMenu()">Who We Are</a></li>
+                    <li><a href="#metrics" onclick="toggleNavigationMenu()">Market Research</a></li>
+                    <li><a href="#services" onclick="toggleNavigationMenu()">Services</a></li>
+                    <li><a href="#why-website" onclick="toggleNavigationMenu()">Why Website?</a></li>
+                    <li><a href="#process" onclick="toggleNavigationMenu()">Working Process</a></li>
+                    <li><a href="#contact" class="btn-nav" onclick="toggleNavigationMenu()">Launch Project</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Slide 1 Framework: Welcome / Hero -->
+    <section class="hero-framework">
+        <div class="container hero-layout">
+            <div class="hero-left-mechanics">
+                <div class="badge-welcome"><i class="fa-solid fa-circle-check"></i> Welcome to the Future of Digital Growth</div>
+                <h1>Helping Your <span>Business Grow</span> Online.</h1>
+                <p>We build elite, high-performance web solutions designed meticulously to transform your digital authority, expand customer acquisition models, and establish immutable market trust.</p>
+                
+                <div class="meta-executive">
+                    <h4>Shahzaib Ijaz</h4>
+                    <p>Founder & CEO &bull; Web Helper Agency</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2 Details Embedded into Visual Terminal Interface -->
+            <div class="terminal-dashboard">
+                <div class="terminal-header">
+                    <div class="terminal-dot"></div><div class="terminal-dot"></div><div class="terminal-dot"></div>
+                </div>
+                <div class="terminal-title">Company Core Mechanics</div>
+                <ul class="terminal-list">
+                    <li><i class="fa-solid fa-globe"></i> Creating a Professional Website</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Registering Your Business Domain</li>
+                    <li><i class="fa-solid fa-mobile-screen"></i> Mobile-Friendly Website Design</li>
+                    <li><i class="fa-solid fa-rocket"></i> Growing Your Business Online</li>
+                    <li><i class="fa-solid fa-chart-line"></i> Increasing Customer Reach</li>
+                    <li><i class="fa-solid fa-star"></i> Building Trust & Brand Identity</li>
+                </ul>
+                <div style="margin-top: 1.5rem; font-style: italic; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem; text-align: left;">
+                    <strong>Our Mission:</strong> To help businesses grow digitally with modern, reliable, and affordable web solutions.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3 Segment: Founder Profiler -->
+    <section id="about" class="page-segment">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Meet The Founder</h2>
+                <p>The core architectural driving engine behind Web Helper Agency.</p>
+            </div>
+            
+            <div class="founder-block">
+                <div class="avatar-frame">
+                    <div class="icon-display"><i class="fa-solid fa-user-gear"></i></div>
+                    <h3>Shahzaib Ijaz</h3>
+                    <div class="title-tag">Founder & CEO</div>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;"><i class="fa-solid fa-location-dot" style="color: var(--accent-secondary)"></i> Lahore, Pakistan</p>
+                </div>
+                <div class="founder-details">
+                    <h4>Professional Website Developer</h4>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">Dedicated to engineering state-of-the-art corporate web ecosystems that empower local and global operations with long-term, scalable success parameters.</p>
+                    
+                    <div class="roles-grid">
+                        <div class="role-item"><i class="fa-solid fa-laptop-code"></i> <span>Designing Professional Websites</span></div>
+                        <div class="role-item"><i class="fa-solid fa-earth-americas"></i> <span>Helping Businesses Grow Worldwide</span></div>
+                        <div class="role-item"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Creating Modern Online Solutions</span></div>
+                        <div class="role-item"><i class="fa-solid fa-chart-line"></i> <span>Delivering Digital Success</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4 Segment: Market Research Analysis -->
+    <section id="metrics" class="page-segment" style="background: rgba(255,255,255,0.01);">
+        <div class="container analytics-container">
+            <div>
+                <div class="badge-welcome" style="color:var(--accent-secondary); background:rgba(6,182,212,0.08); border-color:rgba(6,182,212,0.2);"><i class="fa-solid fa-chart-pie"></i> Targeted Industry Analytics</div>
+                <h2 style="font-size: 2.3rem; font-family:'Space Grotesk'; margin-bottom: 1.2rem;">Why We Approached You</h2>
+                <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">Our modern data scanning tools evaluated market velocity metrics inside your direct domain segment. Establishing immediate online presence is no longer an upgrade—it is a critical survival metric.</p>
+                
+                <h4 style="font-size:1.1rem; text-transform:uppercase; letter-spacing:0.5px; color: var(--accent-primary); margin-bottom: 0.8rem;">Why This Matters to Your Brand:</h4>
+                <ul class="highlights-list">
+                    <li><i class="fa-solid fa-users"></i> More Customers</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Better Trust</li>
+                    <li><i class="fa-solid fa-money-bill-trend-up"></i> Higher Sales</li>
+                    <li><i class="fa-solid fa-award"></i> Strong Reputation</li>
+                </ul>
+            </div>
+            
+            <div class="visual-metrics-panel">
+                <div class="metric-stripe">
+                    <div class="stat-circle">78%</div>
+                    <div class="stripe-info">
+                        <h5>Competitor Penetration Level</h5>
+                        <p>Businesses in your direct industry have already fully locked down their operational online presence.</p>
+                    </div>
+                </div>
+                <div class="metric-stripe">
+                    <div class="stat-circle">67%</div>
+                    <div class="stripe-info">
+                        <h5>Customer Intention Standard</h5>
+                        <p>Modern consumers explicitly prioritize contacting or reviewing businesses via web portals before scheduling physical office runs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5 Segment: Services Configuration Matrix -->
+    <section id="services" class="page-segment">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Our Functional Technical Suite</h2>
+                <p>Everything your enterprise framework requires to operate smoothly at scale.</p>
+            </div>
+            
+            <div class="matrix-layout">
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-window-restore"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Professional Business Website</h3>
+                    <p>Bespoke visual frameworks developed explicitly tailored around your specific branding and corporate criteria layouts.</p>
+                </div>
+                
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-mobile-button"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Mobile-Friendly Adaptation</h3>
+                    <p>Fluid, ultra-responsive design layouts built to display perfectly across compact mobile devices and wide ultra-wide screen setups seamlessly.</p>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Fast Loading Speed Optimization</h3>
+                    <p>High-end structural refactoring ensuring structural codes execute globally at instantaneous click feedback limits.</p>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-signature"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Professional Business Domain</h3>
+                    <p>Custom tailored secure top-level address configuration setup making sure clients match your identity smoothly.</p>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-server"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Secure Enterprise Hosting</h3>
+                    <p>Advanced cloud standard server spaces engineered explicitly to promise high-tier uptime protection loops.</p>
+                </div>
+
+                <div class="matrix-card">
+                    <div class="matrix-card-header">
+                        <div class="matrix-card-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="matrix-card-check"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3>Lifetime Maintenance Support</h3>
+                    <p>Continuous system health maintenance, security analysis updates, and immediate troubleshooting support operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6 Segment: Interactive Value Dynamic Matrix (With vs Without) -->
+    <section id="why-website" class="page-segment" style="background: rgba(255,255,255,0.005);">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Why Every Business Needs a Website</h2>
+                <p>Toggle and click through the core interface parameters to see the immediate transformation.</p>
+            </div>
+            
+            <div class="comparison-system">
+                <div class="switcher-control-deck">
+                    <button class="switch-trigger-btn active-negative" id="btnNegative" onclick="engageComparisonMode('negative')">Without Digital Pipeline</button>
+                    <button class="switch-trigger-btn" id="btnPositive" onclick="engageComparisonMode('positive')">With Elite Architecture</button>
+                </div>
+                
+                <!-- State Alpha: Without Website -->
+                <div class="comparison-window-panel active-panel" id="panelNegative">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: var(--red-alert); margin-bottom: 1.2rem;"><i class="fa-solid fa-triangle-exclamation"></i> Heavy Operational Boundaries</h3>
+                        <ul class="panel-data-tree negative-tree">
+                            <li><i class="fa-solid fa-circle-xmark"></i> <span>Customers can only establish operational point contact via limited voice phone call channels.</span></li>
+                            <li><i class="fa-solid fa-circle-xmark"></i> <span>Potential clients must physically travel out to visit your clinic location or workspace blindly.</span></li>
+                            <li><i class="fa-solid fa-circle-xmark"></i> <span>Business visibility parameters remain completely locked down inside strict office operational timing hours.</span></li>
+                            <li><i class="fa-solid fa-circle-xmark"></i> <span>Severely constrained system accessibility matrix maps targeting fresh modern client lead flows.</span></li>
+                        </ul>
+                    </div>
+                    <div class="showcase-offer-box" style="border-color: rgba(239, 68, 68, 0.2);">
+                        <h4 style="color: #F87171;"><i class="fa-solid fa-clock-rotate-left"></i> Restricted Growth Scope</h4>
+                        <p>Relying purely on classic physical traditional systems creates localized market boundaries that keep you separate from high-scale revenue pipelines.</p>
+                    </div>
+                </div>
+
+                <!-- State Beta: With Website -->
+                <div class="comparison-window-panel" id="panelPositive">
+                    <div>
+                        <h3 style="font-size: 1.4rem; color: var(--green-success); margin-bottom: 1.2rem;"><i class="fa-solid fa-circle-nodes"></i> Comprehensive Digital Framework</h3>
+                        <ul class="panel-data-tree positive-tree">
+                            <li><i class="fa-solid fa-circle-check"></i> <span><strong>Instant Live Discovery:</strong> Showcases your business name, micro map locations, hours, and rates cleanly.</span></li>
+                            <li><i class="fa-solid fa-circle-check"></i> <span><strong>Instant Command Engine:</strong> Allows instant digital reservation booking allocations online without effort.</span></li>
+                            <li><i class="fa-solid fa-circle-check"></i> <span><strong>Global Google Visibility:</strong> Automatically anchors structural positioning links over organic Google searches natively.</span></li>
+                            <li><i class="fa-solid fa-circle-check"></i> <span><strong>Bespoke Promo Systems:</strong> Incentivizes recurring orders with automated internal pricing loyalty logic loops.</span></li>
+                        </ul>
+                    </div>
+                    <div class="showcase-offer-box">
+                        <h4><i class="fa-solid fa-gift"></i> Integrated Conversion Offer Example</h4>
+                        <p>"Book your next professional appointment directly via our secure web application portal matrix interface to isolate an immediate Rs. 500 direct introductory discount sequence."</p>
+                        <div class="promo-pill">Returning client promotions trigger active Rs. 200 - Rs. 500 programmatic bonuses</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7 Segment: Why Choose Web Helper Agency -->
+    <section class="page-segment">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Why Choose Web Helper Agency?</h2>
+                <p>The premium foundational standards we promise inside every production pipeline contract.</p>
+            </div>
+            
+            <div class="vectors-layout">
+                <div class="vector-node-card"><i class="fa-solid fa-tags"></i> <span>Affordable Pricing</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-fingerprint"></i> <span>Professional Business Domain</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-infinity"></i> <span>Lifetime Hosting Setup</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-bolt-lightning"></i> <span>Ultra Fast Delivery</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-shield-cat"></i> <span>Reliable Technical Support</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-file-signature"></i> <span>Contract-Based Ownership Rights</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-display"></i> <span>Mobile Responsive Design</span></div>
+                <div class="vector-node-card"><i class="fa-solid fa-magnifying-glass-chart"></i> <span>SEO-Friendly Structure</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8 Segment: Pipeline Working Process -->
+    <section id="process" class="page-segment" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Our Structured Operational Protocol</h2>
+                <p>A systematic seven-tier engineering pipeline focused cleanly around delivering long-term digital success.</p>
+            </div>
+            
+            <div class="pipeline-track">
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">01</div>
+                    <h4>Consultation</h4>
+                    <p>Deep tactical evaluation analyzing specific target project requirements and pipeline scope frameworks.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">02</div>
+                    <h4>Planning</h4>
+                    <p>Drafting complete layout wires, processing user story models, and anchoring tech stack pathways.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">03</div>
+                    <h4>Website Design</h4>
+                    <p>Structuring clean layout mechanics, balancing interface visual weights, and locking modern styling codes.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">04</div>
+                    <h4>Development</h4>
+                    <p>Compiling strict production-ready code blocks ensuring flawless data responses and interactive tools.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">05</div>
+                    <h4>Client Review</h4>
+                    <p>Comprehensive layout evaluation allowing complete client interface tests before live push orders.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">06</div>
+                    <h4>Launch Phase</h4>
+                    <p>Securing direct source domain paths and shooting final optimized builds live directly to fast web host nodes.</p>
+                </div>
+                <div class="pipeline-node">
+                    <div class="node-sequence-index">07</div>
+                    <h4>Lifetime Support</h4>
+                    <p>Continuous pipeline performance optimization sweeps and direct emergency engineering support loops.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Contact Submission Hub -->
+    <section id="contact" class="page-segment" style="background: #09090E;">
+        <div class="container">
+            <div class="section-headline">
+                <h2>Let's Grow Your Business Together</h2>
+                <p>Initiate project deployment submission sequences into our system monitors instantly.</p>
+            </div>
+            
+            <div class="submission-panel">
+                <form onsubmit="event.preventDefault(); alert('Transmission Successful. WebHelper Systems online pipeline generated.');">
+                    <div class="submission-form-grid">
+                        <div>
+                            <label>Full Identity Name</label>
+                            <input type="text" placeholder="e.g., Director Sahab" required>
+                        </div>
+                        <div>
+                            <label>Secure Enterprise Mail</label>
+                            <input type="email" placeholder="client@company.com" required>
+                        </div>
+                        <div class="span-all-columns">
+                            <label>Target Framework Scope Intentions</label>
+                            <input type="text" placeholder="e.g., Professional Single Page Corporate Hub" required>
+                        </div>
+                        <div class="span-all-columns">
+                            <label>Functional Technical Criteria Specifications</label>
+                            <textarea rows="4" placeholder="Briefly append any specific brand goals or operational layout mechanics you need configured..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-dispatch">Transmit Project Sequence</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Engine Area -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Web Helper Agency. All Rights Reserved. Engineered by Shahzaib Ijaz with High-End Production Integrity.</p>
+        </div>
+    </footer>
+
+    <!-- Core Interactive Logic Scripts -->
+    <script>
+        function toggleNavigationMenu() {
+            const navDeck = document.getElementById('navigationDeck');
+            const menuIcon = document.getElementById('menuBarIcon');
+            if(window.innerWidth <= 991) {
+                navDeck.classList.toggle('active');
+                if(navDeck.classList.contains('active')) {
+                    menuIcon.classList.replace('fa-bars', 'fa-xmark');
+                } else {
+                    menuIcon.classList.replace('fa-xmark', 'fa-bars');
+                }
+            }
+        }
+
+        function engageComparisonMode(selectedState) {
+            const btnNeg = document.getElementById('btnNegative');
+            const btnPos = document.getElementById('btnPositive');
+            const panelNeg = document.getElementById('panelNegative');
+            const panelPos = document.getElementById('panelPositive');
+
+            if(selectedState === 'negative') {
+                btnNeg.classList.add('active-negative');
+                btnPos.classList.remove('active-positive');
+                panelNeg.classList.add('active-panel');
+                panelPos.classList.remove('active-panel');
+            } else {
+                btnPos.classList.add('active-positive');
+                btnNeg.classList.remove('active-negative');
+                panelPos.classList.add('active-panel');
+                panelNeg.classList.remove('active-panel');
+            }
+        }
+    </script>
+</body>
+</html>
